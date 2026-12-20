@@ -1,0 +1,8 @@
+* -text
+*.md text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+*.sha256 text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

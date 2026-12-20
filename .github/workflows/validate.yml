@@ -1,0 +1,21 @@
+name: Validate VC6 SP6
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify files and run x86 static and dynamic CRT probes
+        shell: cmd
+        run: call ci\test.cmd
